@@ -1,0 +1,23 @@
+/* Página de producto: galería, compra y especificaciones */
+#producto{padding-block:22px clamp(40px,5vw,70px)}#producto[hidden],#tienda[hidden]{display:none}
+.migas{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:15px;margin-bottom:18px}.migas a{padding:10px 0;font-weight:650}.migas span{padding:10px 0;color:var(--soft)}
+.ficha{display:grid;grid-template-columns:68px minmax(0,1.1fr) minmax(0,1fr);gap:0 20px;align-items:start}
+.minis{display:flex;flex-direction:column;gap:10px}.minis button{width:64px;height:64px;padding:4px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px #cfd8e4;overflow:hidden}
+.minis button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--acc)}.minis img{width:100%;height:100%;object-fit:contain;border-radius:9px}
+.foto{position:sticky;top:96px}.foto button{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;width:100%;height:clamp(300px,44vw,560px);background:#fff;border-radius:24px;box-shadow:inset 0 0 0 1px var(--line);cursor:zoom-in;overflow:hidden;padding:18px}
+.foto img{max-width:100%;max-height:100%;object-fit:contain}.foto .llena{padding:0}.foto .llena img{width:100%;height:100%;object-fit:cover}
+.foto p{text-align:center;font-size:15px;margin-top:10px;color:var(--soft)}
+.datos{padding-left:clamp(0px,2vw,24px)}.datos h1{font-size:clamp(30px,3.4vw,44px)}.datos .sub{margin-top:10px;color:var(--soft)}.datos .marca{margin-top:8px;font-weight:650}
+.precio{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}.precio b{font-size:32px;font-weight:850;font-stretch:108%;line-height:1.1}.precio s{color:var(--soft);margin-left:10px}
+.premio{display:inline-block;margin-top:10px;background:var(--tint);border-radius:999px;padding:7px 15px;font-weight:700;font-size:15px}
+.var{margin-top:20px}.var ul{list-style:none;padding:0;margin:9px 0 0;display:flex;gap:10px}.var li{width:92px;border-radius:14px;box-shadow:inset 0 0 0 3px var(--ink);padding:8px;background:#fff}.var img{height:66px;width:100%;object-fit:contain}
+.compra{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.compra .q{box-shadow:inset 0 0 0 1.5px var(--line);border-radius:999px;padding:3px}.compra .q button{box-shadow:none}.compra .b{flex:1 1 180px}.compra .rojo{background:var(--acc);color:#fff}
+.datos table{width:100%;border-collapse:collapse;margin-top:26px;border-top:1px solid var(--line)}.datos th,.datos td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}.datos th{width:42%;font-weight:750}
+.datos h2,.mas h2{font-size:26px}.datos h2{margin-top:30px}.datos .lista{margin:12px 0 0;padding-left:20px;display:grid;gap:9px}.datos .lista::marker{color:var(--acc)}
+.mas{margin-top:clamp(36px,5vw,64px)}.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.trio article{background:var(--tint);border-radius:24px;overflow:hidden}.trio .im{height:220px;background:#fff;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);overflow:hidden;place-items:center;border:1px solid var(--line);border-radius:24px}.trio .im img{height:100%;width:100%;object-fit:contain;padding:12px}.trio .im+div{padding:18px 20px 22px}.trio p{font-size:16px;margin-top:6px}
+.otros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}.otros .card{box-shadow:inset 0 0 0 1px var(--line)}
+.card .ver{color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:8px}.card .ver small{font-weight:700;color:#0b57b0;text-decoration:underline;text-underline-offset:3px}.card .ver:hover img{transform:scale(1.04)}.card .ver img{transition:transform .3s ease}
+#vista{margin:auto;width:min(1100px,96vw);height:min(860px,92dvh);background:#fff;border-radius:24px}#vista[open]{display:grid;place-items:center}#vista>img{max-width:100%;max-height:min(800px,86dvh);object-fit:contain;width:92%}#vista .x{position:absolute;right:12px;top:12px;color:#101e38;background:#fff;box-shadow:0 0 0 1.5px #cfd8e4}
+@media(max-width:1000px){.otros{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.ficha{grid-template-columns:minmax(0,1fr);gap:14px}.foto{position:static;order:-1}.foto button{height:78vw;max-height:460px}.minis{flex-direction:row;overflow-x:auto;padding:3px}.minis button{flex:none}.datos{padding:0}.trio{grid-template-columns:minmax(0,1fr)}.trio .im{height:200px}}

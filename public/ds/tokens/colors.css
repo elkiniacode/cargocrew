@@ -1,0 +1,26 @@
+:root{
+/* Base — neutrals */
+--ink-950:#070909;--ink-900:#0d1211;--ink-850:#111514;--ink-divider:#121615;--ink-border:#1f2523;--ink-border-strong:#2a312f;
+--fg-1:#f2f5f4;--fg-2:#c9d1ce;--fg-3:#b4bbb8;--fg-4:#8b9491;
+/* Base — teal accent */
+--teal-400:#5eead4;--teal-50:#e6fffb;--teal-fill:rgba(94,234,212,.12);
+/* Base — circuit */
+--circuit-trace:#2a8577;--circuit-node:#2c8a7c;--circuit-dim:#2c6b61;--circuit-off:#1a1f1e;
+/* Base — cyan / hologram */
+--cyan-400:#22d3ee;--cyan-300:#67e8f9;--cyan-200:#a5f3fc;--cyan-100:#cffafe;
+/* Base — status */
+--amber-500:#f5a524;--amber-400:#ffb733;--orange-200:#ffc58f;--step-ink:#231607;--red-500:#ef4444;
+/* Base — Matrix (Neo section only) */
+--matrix-400:#00ff41;--matrix-900:#0b5d1e;
+/* Logo palette (sampled from assets/cargo-crew-logo) */
+--logo-night:#080f21;--logo-navy:#101e38;--logo-cyan:#53ddea;--logo-gold-top:#ffeb76;--logo-gold-bottom:#fecb4e;--logo-ice:#e4fbff;--logo-flame:#4e90fe;--logo-band:#174f6a;
+
+/* Semantic aliases */
+--surface-page:var(--ink-950);--surface-panel:var(--ink-900);--surface-alt:var(--ink-850);
+--surface-header:rgba(7,9,9,.88);
+--border-default:var(--ink-border);--border-strong:var(--ink-border-strong);--border-divider:var(--ink-divider);--border-active:var(--teal-400);--border-secondary:var(--circuit-dim);
+--text-primary:var(--fg-1);--text-body:var(--fg-2);--text-secondary:var(--fg-3);--text-muted:var(--fg-4);
+--text-accent:var(--teal-400);--text-accent-light:var(--teal-50);
+--accent:var(--teal-400);--accent-fill:var(--teal-fill);
+--status-warn:var(--amber-500);--status-warn-2:var(--amber-400);--status-soft:var(--orange-200);--status-error:var(--red-500);
+}

@@ -1,0 +1,6 @@
+/* Panel lateral del pedido */
+dialog{border:0;padding:0;margin:0 0 0 auto;width:min(440px,100vw);height:100dvh;max-height:none;max-width:none;background:var(--bg);color:var(--ink)}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#080f2199}
+dialog>div{padding:18px 20px}.dh{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.dh h2{font-size:28px}.x{background:none;width:46px;height:46px;font-size:28px;border-radius:50%}
+#lines{flex:1;overflow:auto;display:grid;align-content:start;gap:16px}.ln{display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:center}.ln img{width:76px;height:60px;object-fit:contain;background:#fff;border-radius:12px}.ln b{line-height:1.2;display:block}
+.q{display:flex;align-items:center}.q button{width:44px;height:44px;border-radius:50%;background:none;box-shadow:inset 0 0 0 1.5px var(--line);font-size:22px}.q span{min-width:34px;text-align:center;font-weight:750}
+.df{border-top:1px solid var(--line);display:grid;gap:14px}label{font-weight:700;display:grid;gap:7px;font-size:15px}input{height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font:16px Archivo,sans-serif;width:100%}

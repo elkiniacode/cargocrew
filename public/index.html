@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<title>Cargo Crew · Juguetes, tecnología y regalos en Bogotá</title>
+<meta name="description" content="Camiones contenedor de juguete de 33 cm, dron con cámara, parlante, cargador solar y más. Elige, juega por un descuento y envía tu pedido por WhatsApp.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="{{SITE_URL}}/">
+<meta name="theme-color" content="#101e38">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cargo Crew">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Cargo Crew · Juguetes, tecnología y regalos">
+<meta property="og:description" content="Elige, juega por un descuento y envía tu pedido por WhatsApp.">
+<meta property="og:url" content="{{SITE_URL}}/">
+<meta property="og:image" content="{{SITE_URL}}/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Camiones contenedor de juguete en rojo, gris, azul y amarillo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preload" href="ds/fonts/Archivo-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ds/tokens/fonts.css">
+<link rel="stylesheet" href="ds/tokens/colors.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/tienda.css">
+<link rel="stylesheet" href="css/vitrina.css">
+<link rel="stylesheet" href="css/juego.css">
+<link rel="stylesheet" href="css/producto.css">
+<link rel="stylesheet" href="css/pedido.css">
+<script src="js/modo-inicial.js"></script>
+</head>
+<body>
+<div class="top" id="aviso">Escríbenos por WhatsApp y te contamos precio y entrega</div>
+<header><div class="w">
+  <a href="#vitrina" aria-label="Cargo Crew, inicio"><img src="ds/assets/cargo-crew-logo.webp" alt="Cargo Crew" width="101" height="56"></a>
+  <nav><a href="#camion">Camiones</a><a href="#juego">Gana un descuento</a><a href="#dron">Dron</a><a href="#grandes">Para los grandes</a><a href="#confianza">Cómo comprar</a></nav>
+  <button class="mode" id="mode" type="button">Modo oscuro</button>
+  <button class="b" id="open" type="button"><span>Pedido · <span class="count">0</span></span></button>
+</div></header>
+<main id="tienda">
+<section class="vitrina" id="vitrina" aria-labelledby="vt"><div class="w"><h2 id="vt">Nuestros productos</h2>
+  <div class="vcaja">
+    <button class="vf" id="vantes" type="button" aria-label="Ver productos anteriores" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+    <ul id="vfila"></ul>
+    <button class="vf" id="vsigue" type="button" aria-label="Ver más productos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+  </div>
+</div></section>
+
+<section class="hero" id="camion"><div class="w">
+  <div class="ht"><h1>Échalo atrás. Suéltalo.</h1><p>El camión contenedor Truck King: 33 cm de juguete, sin baterías.</p></div>
+  <div class="stage" id="stage"><svg viewBox="-150 100 1870 940" role="img" aria-label="Camión de juguete con contenedor bajando por una carretera">
+    <g stroke="none"><path d="M-160 413L1900 866V1111L-160 658z" fill="var(--road)"/><path d="M-160 617L1900 1070" stroke="var(--dash)" stroke-width="9" stroke-dasharray="70 52" fill="none"/></g>
+    <g id="truck"><path d="M205 628L1180 850l110 6 190-50-60-40L300 560z" fill="#000" opacity=".32"/><image id="timg" href="img/camion-azul.webp" x="90" y="130" width="1480" height="800"/><g id="wheels"></g></g>
+    <g><path d="M-150 1050V330Q-150 262 -82 262H-46Q22 262 22 330V1050z" fill="#d3262b"/><path d="M-150 372H22v78H-150zM-150 528H22v78H-150zM-150 684H22v78H-150zM-150 840H22v78H-150zM-150 996H22v54H-150z" fill="#fff"/></g>
+  </svg><button class="b hint" id="go" type="button">Dale cuerda</button></div>
+  <div class="hb">
+    <fieldset><legend>Color</legend><div class="opts" id="colors"></div></fieldset>
+    <fieldset><legend>¿Cuántos camiones?</legend><div class="opts" id="packs"></div></fieldset>
+    <div class="buy"><span class="price" id="tprice"></span><button class="b" id="tadd" type="button">Agregar al pedido</button></div>
+  </div>
+</div></section>
+
+<section class="game" id="juego"><div class="w gh">
+  <div><h2>Estaciona y gana</h2><p id="gmsg" aria-live="polite">Echa el camión atrás y suéltalo. La zona donde quede la cabina es tu descuento. Si te pasas, choca y rebota.</p></div>
+  <div class="gctl" id="gctl"><div class="gm" aria-hidden="true"><i id="gbar"></i></div><button class="b" id="gbtn" type="button">Dar cuerda</button></div>
+  <div class="win" id="gwin" hidden><strong id="gpct"></strong><button class="b" id="guse" type="button">Usar en mi pedido</button></div>
+</div>
+<svg id="track" role="img" aria-label="Carretera con tres zonas de descuento"></svg>
+<div class="gcond"><div class="w">Un descuento por pedido, sobre los productos y sin incluir el envío. <span id="gexp"></span></div></div>
+</section>
+
+<section class="blocks"><div class="w">
+  <div class="blk sky"><h2>Para volar</h2><div class="cards" id="c1"></div></div>
+  <div class="blk nav" id="grandes"><h2>Para los grandes de la casa</h2><div class="cards" id="c2"></div></div>
+</div></section>
+
+<section class="real"><div class="w"><h2>Así es el camión</h2>
+  <div class="shots">
+    <figure class="box"><img src="img/estudio.webp" alt="Camión azul dentro de su caja con ventana" loading="lazy"><figcaption>Llega en su caja con ventana</figcaption></figure>
+    <figure class="size"><img src="img/camion-lado.webp" alt="Camión azul de lado" loading="lazy"><div class="dim">33 cm</div><figcaption>Grande de verdad</figcaption></figure>
+  </div>
+  <div class="facts"><div><b>8 cm</b>de alto</div><div><b>1:50</b>de escala</div><div><b>3+</b>edad que indica la caja</div><div><b>0</b>baterías</div></div>
+  <p class="soft" style="margin-top:20px">Cabina de aleación y contenedor de plástico. La caja mide 38,5 × 7 × 12 cm.</p>
+</div></section>
+
+<section class="trust" id="confianza"><div class="w">
+  <div><h2>Compra hablando con una persona</h2><ol>
+    <li><i>1</i><div><h3>Elige</h3>Agrega lo que te guste al pedido.</div></li>
+    <li><i>2</i><div><h3>Envíalo por WhatsApp</h3>El mensaje ya va escrito.</div></li>
+    <li><i>3</i><div><h3>Acordamos los detalles</h3>Precio, entrega y forma de pago, antes de que pagues.</div></li></ol></div>
+  <div id="preguntas">
+    <details open><summary>¿Cuánto cuesta y cuánto tarda el envío?</summary><p>Depende de tu ciudad y de la cantidad. Escríbenos con tu ubicación y te damos el costo y la fecha.</p></details>
+    <details><summary>¿Puedo ver el producto antes de pagar?</summary><p>Pídenos por WhatsApp fotos o video del color y modelo que quieres.</p></details>
+    <details><summary>¿Y si me arrepiento de la compra?</summary><p>En compras a distancia, la ley colombiana te da 5 días hábiles desde la entrega para retractarte. Devuelves el producto como lo recibiste y asumes el transporte de la devolución.</p></details>
+    <details><summary>¿Para qué edad es el camión?</summary><p>La caja indica desde 3 años.</p></details>
+    <details><summary>¿Venden por cantidad?</summary><p>Sí. Hay paquetes de 3, 5, 10 y 15 camiones, y puedes combinar colores.</p></details>
+  </div>
+</div></section>
+</main>
+<main id="producto" class="w" hidden></main>
+<footer><div class="w"><img src="ds/assets/cargo-crew-logo.webp" alt="Cargo Crew" loading="lazy"><p><b>Cargo Crew</b><br>Bogotá, Colombia<br>WhatsApp: +57 305 450 0511</p><a class="b wa chat" href="https://wa.me/573054500511">Escríbenos por WhatsApp</a></div></footer>
+<a class="b wa float chat" href="https://wa.me/573054500511">WhatsApp</a>
+<div class="bar"><a class="b wa chat" href="https://wa.me/573054500511">WhatsApp</a><button class="b" id="open2" type="button"><span>Pedido · <span class="count">0</span></span></button></div>
+
+<dialog id="cart" aria-labelledby="ct"><div class="dh"><h2 id="ct">Tu pedido</h2><button class="x" id="close" type="button" aria-label="Cerrar">×</button></div>
+<div id="lines"></div><div class="df"><label for="ciudad">Ciudad o barrio de entrega<input id="ciudad" autocomplete="address-level2"></label><b id="total" aria-live="polite"></b><a class="b wa" id="send">Enviar por WhatsApp</a></div></dialog>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

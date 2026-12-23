@@ -1,0 +1,10 @@
+/* Juego: Estaciona y gana */
+.game{background:var(--tint);padding-top:clamp(28px,3.4vw,46px);overflow:hidden}
+.gh{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:end;justify-content:space-between}.gh p{margin-top:8px;max-width:50ch}
+.gctl{display:flex;align-items:center;gap:14px}.gctl .b{background:var(--acc);color:#fff;min-width:170px}
+.gm{width:150px;height:14px;border-radius:9px;background:var(--bg);box-shadow:inset 0 0 0 2px var(--ink);overflow:hidden}.gm i{display:block;height:100%;width:0;background:var(--acc)}
+#track{display:block;width:100%;height:auto;margin-top:10px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+#track text{font:850 34px Archivo,sans-serif;font-stretch:112%;text-anchor:middle}
+.win{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}.win strong{font-size:clamp(34px,5vw,52px);font-weight:850;font-stretch:112%;line-height:1;color:var(--acc)}:root[data-mode=dark] .win strong{color:#fff}
+.win[hidden],.gctl[hidden]{display:none}.gcond{background:#101e38;color:#fff;font-size:14px;padding:12px 0}
+@media(max-width:760px){.gctl{width:100%}.gctl .b{flex:1}.gm{width:110px}.win .b{width:100%}}
