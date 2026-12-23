@@ -26,11 +26,11 @@ Las fotos y los videos se guardan un día en el navegador del cliente. Si reempl
 ## Para que te encuentren los buscadores y las IA
 Casi nunca ejecutan JavaScript, así que cada producto tiene una página propia en `public/productos/`, con precio, preguntas y datos estructurados.
 Las escribe `herramientas/generar.mjs`, junto con `robots.txt`, `sitemap.xml` y los tramos `GENERADO` de `index.html`; no los edites a mano.
-Corre solo con `npm run dev` y en cada despliegue. A mano: `npm run generar`.
+Corre solo con `npm run dev` y en cada despliegue (Railway ejecuta `npm run build`). A mano: `npm run generar`.
 
 ## Publicar en Railway
 Con el repositorio conectado, cada `git push` a `main` publica la versión nueva.
-La configuración está en `railway.json`. Sin repositorio, con la CLI desde esta carpeta:
+Railway usa los comandos `build` y `start` de `package.json`; ya no lee `railway.json`. Sin repositorio, con la CLI desde esta carpeta:
 
     railway login
     railway init

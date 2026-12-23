@@ -7,6 +7,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "npm run generar && node --watch server.js",
+    "build": "npm run generar",
     "generar": "node herramientas/generar.mjs",
     "test": "node --test"
   },
