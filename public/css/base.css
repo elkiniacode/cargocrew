@@ -1,21 +1,187 @@
-/* Colores, tipografía, botones y encabezado: lo que comparten todas las vistas */
-:root{color-scheme:light;--navy:var(--logo-navy);--sky:#8be4ee;--tint:#e2f7fa;--acc:#d3262b;--bg:#fff;--ink:#101e38;--soft:#51607a;--card:#fff;--line:#dfe5ee;--btn:#101e38;--btnink:#fff;--hero:var(--sky);--heroink:#101e38;--chip:#fff;--road:#101e38;--dash:#fff;--wa:#25d366}
-:root[data-mode=dark]{color-scheme:dark;--tint:#174f6a;--bg:var(--logo-night);--ink:#f3f7fb;--soft:#b3c0d4;--card:#142444;--line:#2a3c60;--btn:var(--sky);--btnink:#101e38;--hero:#101e38;--heroink:#fff;--chip:#1b2e54;--road:#2b4272;--dash:var(--sky)}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p{margin:0;text-wrap:pretty}h1,h2,h3{font-weight:850;font-stretch:112%;letter-spacing:-.02em;line-height:1.04;text-wrap:balance}
-h2{font-size:clamp(30px,4.4vw,46px)}h3{font-size:20px;line-height:1.15}img{display:block;max-width:100%}a{color:inherit}
-.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}.soft{color:var(--soft)}small{font-size:14px}
-button,.b{font:750 16px/1.1 Archivo,system-ui,sans-serif;cursor:pointer;border:0;color:inherit}
-.b{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:999px;background:var(--btn);color:var(--btnink);text-decoration:none;transition:transform .2s cubic-bezier(.2,1.2,.4,1)}.b:hover{transform:translateY(-2px)}.b:active{transform:scale(.97)}
-.wa{background:var(--wa);color:#08240f}.b[aria-disabled=true]{opacity:.45;pointer-events:none}
-:focus-visible{outline:3px solid var(--logo-flame);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Sistema visual de la tienda. Todo lo demás se apoya en estas medidas.
+   Letra: Archivo en ancho normal (JetBrains Mono solo en las etiquetas del encabezado).
+   Escala: 14 notas · 16 texto y nombres · 22 precio · 28 secciones · 40 título. Pesos: 400, 500 y 600.
+   Esquinas de la guía: 10 en tarjetas, 6 en botones. Espacios: múltiplos de 8. */
+:root {
+  color-scheme: light;
+  --t-nota: 14px;
+  --t-texto: 16px;
+  --t-precio: 22px;
+  --t-seccion: 28px;
+  --t-titulo: 40px;
+  --rc: 10px;
+  --rb: 6px;
+  --sky: #8be4ee;
+  --cielo: #c9f3f8;
+  --tint: #e2f7fa;
+  --acc: #d3262b;
+  --foto: #f5f6f8;
+  --bg: #fff;
+  --ink: #101e38;
+  --soft: #5b687e;
+  --card: #fff;
+  --line: #e2e7ee;
+  --btn: #101e38;
+  --btnink: #fff;
+  --road: #101e38;
+  --dash: #fff;
+  --wa: #25d366;
+}
+:root[data-mode='dark'] {
+  color-scheme: dark;
+  --cielo: #174f6a;
+  --tint: #123a52;
+  --bg: var(--logo-night);
+  --ink: #f3f7fb;
+  --soft: #b3c0d4;
+  --card: #101e38;
+  --line: #2a3c60;
+  --btn: var(--sky);
+  --btnink: #101e38;
+  --road: #2b4272;
+  --dash: var(--sky);
+}
+@media (max-width: 760px) {
+  :root {
+    --t-precio: 19px;
+    --t-seccion: 24px;
+    --t-titulo: 28px;
+  }
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 132px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    400 var(--t-texto)/1.55 Archivo,
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+h1,
+h2 {
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--t-titulo);
+}
+h2 {
+  font-size: var(--t-seccion);
+}
+h3 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+b,
+strong {
+  font-weight: 600;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+}
+small {
+  font-size: var(--t-nota);
+}
+.w {
+  max-width: 1240px;
+  margin: auto;
+  padding-inline: max(16px, 3vw);
+}
+.soft {
+  color: var(--soft);
+}
+button,
+.b {
+  font:
+    500 var(--t-texto)/1.1 Archivo,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+  border: 0;
+  color: inherit;
+}
+.b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: var(--rb);
+  background: var(--btn);
+  color: var(--btnink);
+  text-decoration: none;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease,
+    opacity 0.3s ease;
+}
+.b:hover {
+  opacity: 0.88;
+}
+.wa {
+  background: var(--wa);
+  color: #08240f;
+}
+.b[aria-disabled='true'] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+:focus-visible {
+  outline: 2px solid var(--logo-flame);
+  outline-offset: 3px;
+}
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 800px) {
+  html {
+    scroll-padding-top: 80px;
+  }
+}
 
-/* Encabezado */
-.top{background:#101e38;color:#fff;text-align:center;padding:9px 16px;font-size:15px;font-weight:600}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-header .w{display:flex;align-items:center;gap:26px;height:76px}header img{height:56px}
-nav{display:flex;gap:26px;margin-inline:auto}nav a{white-space:nowrap;text-decoration:none;font-weight:650;padding:12px 0}nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--acc)}
-.mode{background:none;height:46px;padding:0 14px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line);font-size:15px;white-space:nowrap}header .b{min-height:46px;padding:0 20px;white-space:nowrap}
-@media(max-width:1180px){nav{gap:18px;font-size:15px}header .w{gap:14px}}@media(max-width:1000px){nav{display:none}.mode{margin-left:auto}header .w{gap:10px;height:68px}header img{height:48px}}
+.b[hidden] {
+  display: none;
+}

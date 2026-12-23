@@ -1,0 +1,97 @@
+/* Fila circular de productos al inicio */
+.vit {
+  padding-block: 32px 48px;
+}
+.vit h1 {
+  margin-bottom: 24px;
+}
+.riel {
+  position: relative;
+}
+#fila {
+  list-style: none;
+  margin: 0 -4px;
+  padding: 4px;
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 4px;
+  scrollbar-width: none;
+}
+#fila::-webkit-scrollbar {
+  display: none;
+}
+#fila .card,
+#fila:empty::before {
+  flex: 0 0 calc((100% - 64px) / 5);
+  scroll-snap-align: start;
+}
+.fl {
+  position: absolute;
+  z-index: 2;
+  top: 112px;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fff;
+  color: #101e38;
+  box-shadow: 0 2px 14px #101e382e;
+  font-size: 24px;
+  font-weight: 400;
+  display: grid;
+  place-items: center;
+  transition: box-shadow 0.3s ease;
+}
+.fl:hover {
+  box-shadow: 0 4px 20px #101e3847;
+}
+#f-antes {
+  left: -24px;
+}
+#f-despues {
+  right: -24px;
+}
+@media (max-width: 1300px) {
+  #f-antes {
+    left: -8px;
+  }
+  #f-despues {
+    right: -8px;
+  }
+}
+@media (max-width: 1080px) {
+  #fila .card,
+  #fila:empty::before {
+    flex-basis: calc((100% - 32px) / 3.3);
+  }
+}
+@media (max-width: 700px) {
+  .vit {
+    padding-block: 24px 32px;
+  }
+  .vit h1 {
+    margin-bottom: 16px;
+  }
+  #fila {
+    gap: 12px;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    scroll-padding-left: 16px;
+  }
+  #fila .card,
+  #fila:empty::before {
+    flex-basis: 44%;
+  }
+  .fl {
+    display: none;
+  }
+}
+
+/* Guarda el lugar de las tarjetas mientras llegan, para que la página no salte */
+#fila:empty::before {
+  content: '';
+  aspect-ratio: 1;
+  margin-bottom: 145px;
+}

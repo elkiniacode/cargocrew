@@ -1,6 +1,6 @@
 {
   "$schema": "https://railway.com/railway.schema.json",
-  "build": { "builder": "RAILPACK" },
+  "build": { "builder": "RAILPACK", "buildCommand": "npm run generar" },
   "deploy": {
     "startCommand": "node server.js",
     "healthcheckPath": "/health",

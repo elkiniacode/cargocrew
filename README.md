@@ -14,17 +14,23 @@ Abre http://localhost:8090. Antes de publicar un cambio, corre `npm test`: revis
 ## Qué editar
 | Quiero cambiar | Archivo |
 | --- | --- |
-| Precios, WhatsApp, descuentos del juego | `public/js/config.js` |
+| Precios, ofertas con fecha, WhatsApp, descuentos del juego | `public/js/config.js` |
 | Productos, textos, fotos y especificaciones | `public/js/catalogo.js` |
-| Fotos (`.webp`) | carpeta `public/img/` |
+| Fotos (`.webp`) y videos | carpetas `public/img/` y `public/video/` |
 | Colores y tipografía | `public/css/base.css` |
 | Textos de la portada y las preguntas | `public/index.html` |
 | Imagen al compartir el enlace | `public/img/compartir.jpg` (1200 × 630) |
 
-Las fotos se guardan un día en el navegador del cliente. Si reemplazas una, usa un nombre nuevo para que se vea de inmediato.
+Las fotos y los videos se guardan un día en el navegador del cliente. Si reemplazas una, usa un nombre nuevo para que se vea de inmediato.
+
+## Para que te encuentren los buscadores y las IA
+Casi nunca ejecutan JavaScript, así que cada producto tiene una página propia en `public/productos/`, con precio, preguntas y datos estructurados.
+Las escribe `herramientas/generar.mjs`, junto con `robots.txt`, `sitemap.xml` y los tramos `GENERADO` de `index.html`; no los edites a mano.
+Corre solo con `npm run dev` y en cada despliegue. A mano: `npm run generar`.
 
 ## Publicar en Railway
-La configuración está en `railway.json`. Con la CLI, desde esta carpeta:
+Con el repositorio conectado, cada `git push` a `main` publica la versión nueva.
+La configuración está en `railway.json`. Sin repositorio, con la CLI desde esta carpeta:
 
     railway login
     railway init
@@ -43,9 +49,27 @@ Para probar un enlace a un producto: `https://tu-direccion/#producto-dron`.
 - `panel-pedido.js`: panel lateral del pedido
 - `rutas.js`: tienda o página de producto (`#producto-dron`)
 - `producto.js`: página de producto
-- `tarjetas.js`: tarjetas del catálogo
-- `vitrina.js`: fila de productos que abre la tienda (se arma sola con el catálogo y los precios)
-- `selector-camion.js`, `camion.js`: portada y animación del camión
-- `juego.js`: Estaciona y gana
-- `ambiente.js`, `modo-inicial.js`: modo oscuro y aviso de temporada
+- `secciones.js`: íconos, video, tarjetas y avisos de la página de producto
+- `ofertas.js`: precio y etiqueta roja de descuento
+- `tarjetas.js`: tarjeta de producto con "Agregar"
+- `bloques.js`: los tres bloques de la tienda
+- `encabezado.js`: ciudad, menú y sección activa
+- `buscador.js`: buscador de productos
+- `carrusel.js`: fila circular de productos al inicio
+- `juego.js`: reglas de Estaciona y gana
+- `estudio3d.js`: carga three.js (`js/vendor`), lienzo, luces y sombra; lo usan el juego y el visor
+- `pista3d.js`: escena 3D del juego
+- `visor3d.js`: el camión que se gira en su página
+- `particulas.js`: polvo y confeti de la escena 3D
+- `camion3d.js`: modelo 3D del camión y sus colores
+- `pista2d.js`: respaldo sin 3D
+- `ambiente.js`: modo oscuro y aviso de temporada
+- `modo-inicial.js`: modo oscuro antes de pintar
 - `util.js`: funciones compartidas
+
+## Reglas del código
+- Un dato vive en un solo lugar: precios y WhatsApp en `config.js`, artículos en `catalogo.js`, el pedido en `pedido.js`.
+- Las vistas no se hablan entre sí: cambian `pedido` con sus métodos y se enteran con `alCambiar()`.
+- `etiqueta()`, `precio()` y `tarjeta()` salen listas; nadie tiene que refrescarlas.
+- `pista2d.js` y `pista3d.js` cumplen el mismo contrato, por eso el juego funciona igual con cualquiera.
+- Si agregas un módulo, súmalo a la lista `modulepreload` de `index.html` para que cargue rápido.

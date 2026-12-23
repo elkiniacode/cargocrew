@@ -1,0 +1,59 @@
+/* Etiqueta de descuento y precio. Medidas: 30 px de alto, 10 px a los lados del número, texto a 8 px. */
+.of {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  color: var(--acc);
+}
+.of:empty {
+  display: none;
+}
+.of em {
+  flex: none;
+  display: grid;
+  place-items: center;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 4px;
+  background: var(--acc);
+  color: #fff;
+  font:
+    500 16px/1 Archivo,
+    sans-serif;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.of span {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.pr {
+  display: block;
+  font-size: var(--t-precio);
+  font-weight: 500;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.pr s {
+  font-size: var(--t-nota);
+  font-weight: 400;
+  color: var(--soft);
+  margin-left: 8px;
+  white-space: nowrap;
+}
+.pr.sin {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--soft);
+}
+:root[data-mode='dark'] .vit .of,
+:root[data-mode='dark'] #producto .of {
+  color: #ff8b8e;
+}
+:root[data-mode='dark'] .of em {
+  color: #fff;
+}

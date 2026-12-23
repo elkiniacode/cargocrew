@@ -10,5 +10,6 @@ export const iniciarRutas = ({alProducto, alaTienda}) => {
     alaTienda();
     if (h.length > 1) document.getElementById(h.slice(1))?.scrollIntoView({behavior: 'instant'});
   };
-  addEventListener('hashchange', ir); ir();
+  addEventListener('hashchange', ir);
+  ir();
 };

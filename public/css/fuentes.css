@@ -1,0 +1,14 @@
+/* Letras de la guía de Cargo Crew, reducidas a los caracteres del español y a los pesos que se usan */
+@font-face {
+  font-family: 'Archivo';
+  src: url('../fonts/archivo.woff2') format('woff2');
+  font-weight: 400 900;
+  font-stretch: 100% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../fonts/jetbrains-mono.woff2') format('woff2');
+  font-weight: 500 700;
+  font-display: swap;
+}

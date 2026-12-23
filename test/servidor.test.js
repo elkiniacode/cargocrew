@@ -17,28 +17,33 @@ test('la portada sale con la dirección pública y sin caché', async () => {
   assert.equal(r.headers.get('cache-control'), 'no-cache');
   assert.match(html, /https:\/\/tienda\.test\/img\/compartir\.jpg/);
   assert.doesNotMatch(html, /\{\{SITE_URL\}\}/);
+  assert.doesNotMatch(html, /<script>/, 'La política de seguridad bloquea el código en línea');
 });
 
-test('todo archivo local que usa la portada existe', async () => {
-  const html = await (await pedir('/')).text();
-  const rutas = [...html.matchAll(/(?:src|href)="([^"#:]+)"/g)].map(m => m[1]);
-  assert.ok(rutas.length > 10);
-  await Promise.all(rutas.map(async ruta => assert.equal((await pedir('/' + ruta)).status, 200, ruta)));
+test('todo archivo local que usan la portada y las páginas de producto existe', async () => {
+  for (const pagina of ['/', ...['camion', 'dron', 'parlante', 'cargador', 'camara', 'timbre'].map(p => `/productos/${p}.html`)]) {
+    const r = await pedir(pagina), html = await r.text();
+    assert.equal(r.status, 200, pagina);
+    assert.doesNotMatch(html, /\{\{SITE_URL\}\}/, pagina);
+    const rutas = [...new Set([...html.matchAll(/(?:src|href)="([^"#:]+)(?:#[^"]*)?"/g)].map(m => new URL(m[1], base + pagina).pathname))];
+    assert.ok(rutas.length > 8, pagina);
+    await Promise.all(rutas.map(async ruta => assert.equal((await pedir(ruta)).status, 200, `${pagina} usa ${ruta}`)));
+  }
 });
 
 test('salud, robots y mapa del sitio', async () => {
   assert.deepEqual(await (await pedir('/health')).json(), {ok: true});
   assert.match(await (await pedir('/robots.txt')).text(), /https:\/\/tienda\.test\/sitemap\.xml/);
-  assert.match(await (await pedir('/sitemap.xml')).text(), /<loc>https:\/\/tienda\.test\/<\/loc>/);
+  assert.match(await (await pedir('/sitemap.xml')).text(), /<loc>https:\/\/tienda\.test\/productos\/dron\.html<\/loc>/);
 });
 
 test('lo que no existe da 404 y no se sale de public/', async () => {
-  for (const ruta of ['/no-existe', '/server.js', '/package.json', '/..%2fpackage.json'])
+  for (const ruta of ['/no-existe', '/server.js', '/package.json', '/..%2fpackage.json', '/productos/no-existe.html', '/productos/..%2f..%2fpackage.html'])
     assert.ok([403, 404].includes((await pedir(ruta)).status), ruta);
 });
 
 test('caché y seguridad', async () => {
-  assert.match((await pedir('/ds/fonts/Archivo-Variable.woff2')).headers.get('cache-control'), /immutable/);
+  assert.match((await pedir('/fonts/archivo.woff2')).headers.get('cache-control'), /immutable/);
   const js = await pedir('/js/config.js');
   assert.equal(js.headers.get('cache-control'), 'no-cache');
   assert.match(js.headers.get('content-security-policy'), /default-src 'self'/);

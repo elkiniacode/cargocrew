@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{SITE_URL}}/</loc></url>
+  <url><loc>{{SITE_URL}}/productos/camion.html</loc></url>
+  <url><loc>{{SITE_URL}}/productos/dron.html</loc></url>
+  <url><loc>{{SITE_URL}}/productos/parlante.html</loc></url>
+  <url><loc>{{SITE_URL}}/productos/cargador.html</loc></url>
+  <url><loc>{{SITE_URL}}/productos/camara.html</loc></url>
+  <url><loc>{{SITE_URL}}/productos/timbre.html</loc></url>
+</urlset>

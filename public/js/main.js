@@ -1,32 +1,55 @@
 /* Punto de entrada: arma la tienda y conecta los módulos entre sí.
 
-   config ─► catalogo ─► pedido ─► panel-pedido, tarjetas, juego, producto
+   config ─► catalogo ─► pedido ─► ofertas ─► tarjetas ─► carrusel, bloques, producto
+                              └─► encabezado, buscador, panel-pedido, juego
    rutas decide si se ve la tienda o la página de un producto */
-import {productos} from './catalogo.js';
+import {articulo} from './catalogo.js';
 import {pedido} from './pedido.js';
 import {iniciarAmbiente} from './ambiente.js';
 import {iniciarPanel, abrirPedido} from './panel-pedido.js';
-import {iniciarTarjetas, tarjeta} from './tarjetas.js';
-import {iniciarCamion} from './camion.js';
+import {iniciarTarjetas} from './tarjetas.js';
+import {iniciarBloques} from './bloques.js';
+import {iniciarOfertas} from './ofertas.js';
 import {iniciarJuego} from './juego.js';
-import {iniciarVitrina} from './vitrina.js';
-import {iniciarSelector} from './selector-camion.js';
+import {iniciarCarrusel} from './carrusel.js';
 import {paginaProducto} from './producto.js';
-import {iniciarRutas} from './rutas.js';
+import {iniciarRutas, rutaProducto} from './rutas.js';
+import {iniciarEncabezado} from './encabezado.js';
+import {iniciarBuscador} from './buscador.js';
 import {$} from './util.js';
 
 iniciarAmbiente();
-$('c1').innerHTML = productos('volar').map(p => tarjeta(p, {ancla: true})).join('');
-$('c2').innerHTML = productos('grandes').map(p => tarjeta(p, {ancla: true})).join('');
+iniciarTarjetas();
 iniciarPanel();
 
-const camion = iniciarCamion(), juego = iniciarJuego();
-const selector = iniciarSelector({alColor: c => { camion.color(c); juego.color(c); }, alAgregar: abrirPedido});
-iniciarVitrina({alElegir: selector.elegir});
-iniciarTarjetas(); // al final: marca lo ya agregado en todas las tarjetas
-$('guse').onclick = () => pedido.resumen().unidades ? abrirPedido() : $('camion').scrollIntoView();
+const juego = iniciarJuego();
+iniciarCarrusel();
+iniciarBloques();
+iniciarOfertas();
+
+/* Las páginas de productos/ son para buscadores e IA; quien ya está en la tienda sigue en ella */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-producto]');
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  location.hash = rutaProducto(a.dataset.producto);
+});
+
+const abrir = a => (location.hash = rutaProducto(a.clave));
+iniciarEncabezado({alElegir: abrir});
+iniciarBuscador({alElegir: abrir});
+$('guse').onclick = () => (pedido.resumen().unidades ? abrirPedido() : $('productos').scrollIntoView());
 
 iniciarRutas({
-  alProducto: id => { const ok = paginaProducto.mostrar(id); $('tienda').hidden = ok; return ok; },
-  alaTienda: () => { paginaProducto.ocultar(); $('tienda').hidden = false; },
+  alProducto: id => {
+    const ok = paginaProducto.mostrar(id);
+    $('tienda').hidden = ok;
+    const color = ok && articulo(id).color;
+    if (color) juego.color(color); /* el camión que miró es el que corre en el juego */
+    return ok;
+  },
+  alaTienda: () => {
+    paginaProducto.ocultar();
+    $('tienda').hidden = false;
+  },
 });
