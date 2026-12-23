@@ -67,6 +67,7 @@ ${datos(faq(preguntas))}
   ${notas.length ? `<section class="mas antes"><h2>${d.antes.titulo}</h2><ul>${notas.map(([t, x]) => `<li><b>${t}</b>${x}</li>`).join('')}</ul></section>` : ''}
   <section class="mas"><h2>Otros productos</h2><ul class="lista">${paginas.filter(o => o !== p).map(o => `<li><a href="${o.archivo}.html">${o.titulo}</a>${o.normal ? `, ${pesos(o.normal)}` : ''}</li>`).join('')}</ul></section>
 </main>
+<script type="module" src="../js/pagina.js"></script>
 </body>
 </html>
 `;

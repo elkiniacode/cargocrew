@@ -16,6 +16,7 @@ import {paginaProducto} from './producto.js';
 import {iniciarRutas, rutaProducto} from './rutas.js';
 import {iniciarEncabezado} from './encabezado.js';
 import {iniciarBuscador} from './buscador.js';
+import {iniciarMedicion} from './medicion.js';
 import {$} from './util.js';
 
 iniciarAmbiente();
@@ -53,3 +54,5 @@ iniciarRutas({
     $('tienda').hidden = false;
   },
 });
+
+iniciarMedicion();

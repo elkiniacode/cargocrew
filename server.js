@@ -5,6 +5,7 @@ import {pathToFileURL} from 'node:url';
 import compression from 'compression';
 import express from 'express';
 import helmet from 'helmet';
+import {GOOGLE_ADS, POSTHOG} from './public/js/config.js';
 
 const PUBLICO = path.join(import.meta.dirname, 'public');
 const PUERTO = process.env.PORT || 8090;
@@ -13,7 +14,10 @@ const PUERTO = process.env.PORT || 8090;
 export const direccionPublica = (env = process.env) =>
   (env.SITE_URL || (env.RAILWAY_PUBLIC_DOMAIN ? `https://${env.RAILWAY_PUBLIC_DOMAIN}` : `http://localhost:${PUERTO}`)).replace(/\/+$/, '');
 
-export const crearApp = (sitio = direccionPublica()) => {
+/* Solo si hay medición: PostHog recibe los eventos, trae el grabador y muestra la tienda dentro de sus mapas de calor */
+export const crearApp = (sitio = direccionPublica(), medicion = !!POSTHOG.clave, anuncios = !!GOOGLE_ADS.id) => {
+  const posthog = medicion ? ['https://*.posthog.com'] : [];
+  const google = anuncios ? ['www.googletagmanager.com', 'www.googleadservices.com', 'googleads.g.doubleclick.net', 'ad.doubleclick.net', 'pagead2.googlesyndication.com', 'www.google.com', 'google.com', 'www.google.com.co'].map(d => `https://${d}`) : [];
   const app = express();
   const leer = archivo => readFileSync(path.join(PUBLICO, archivo), 'utf8').replaceAll('{{SITE_URL}}', sitio);
   /* Páginas que llevan la dirección pública por dentro; las escribe herramientas/generar.mjs */
@@ -25,13 +29,19 @@ export const crearApp = (sitio = direccionPublica()) => {
 
   app.disable('x-powered-by');
   app.use(helmet({
+    xFrameOptions: medicion ? false : undefined, /* lo reemplaza frameAncestors */
     contentSecurityPolicy: {
       directives: {
         defaultSrc: ["'self'"],
         /* La tienda pinta estilos en línea (colores de los botones, barra del juego) */
-        styleSrc: ["'self'", "'unsafe-inline'"],
-        fontSrc: ["'self'"],
-        imgSrc: ["'self'", 'data:'],
+        styleSrc: ["'self'", "'unsafe-inline'", ...posthog],
+        scriptSrc: ["'self'", ...posthog, ...google.slice(0, 3)],
+        connectSrc: ["'self'", ...posthog, ...google],
+        frameSrc: ["'self'", ...(anuncios ? ['https://td.doubleclick.net', 'https://www.googletagmanager.com'] : [])],
+        workerSrc: ["'self'", ...(medicion ? ['blob:'] : [])],
+        frameAncestors: ["'self'", ...posthog],
+        fontSrc: ["'self'", ...posthog],
+        imgSrc: ["'self'", 'data:', ...posthog, ...google],
         upgradeInsecureRequests: null,
       },
     },

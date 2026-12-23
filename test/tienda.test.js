@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {existsSync, readFileSync} from 'node:fs';
 
 globalThis.matchMedia = () => ({matches: false}); // util.js lo consulta al cargar
-const {WHATSAPP, PRECIOS, OFERTAS, DESCUENTOS} = await import('../public/js/config.js');
+const {WHATSAPP, PRECIOS, OFERTAS, DESCUENTOS, POSTHOG, GOOGLE_ADS} = await import('../public/js/config.js');
 const {articulos, articulo} = await import('../public/js/catalogo.js');
 const {pedido} = await import('../public/js/pedido.js');
 
@@ -17,6 +17,10 @@ test('config: WhatsApp, precios, ofertas y descuentos válidos', () => {
     assert.ok(entero(o.precio) && o.precio < PRECIOS[k], `La oferta de "${k}" debe ser menor que su precio normal`);
     assert.ok(!o.hasta || !Number.isNaN(Date.parse(o.hasta)), `La fecha de la oferta de "${k}" debe ser como 2026-12-31`);
   }
+  assert.match(POSTHOG.clave, /^(phc_\w+)?$/, 'La clave de PostHog empieza por phc_ (la phx_ es secreta)');
+  assert.match(GOOGLE_ADS.id, /^(AW-\d+)?$/);
+  assert.doesNotMatch(GOOGLE_ADS.contacto, /[/\s]/, 'Solo lo que va después de la barra');
+  assert.match(POSTHOG.region, /^(us|eu)$/);
   assert.equal(DESCUENTOS.length, 3);
   for (const d of DESCUENTOS) assert.ok(d > 0 && d < 100);
 });

@@ -50,6 +50,18 @@ test('caché y seguridad', async () => {
   assert.equal(js.headers.get('x-powered-by'), null);
 });
 
+test('PostHog y Google solo se permiten si hay medición', async () => {
+  for (const medicion of [true, false]) {
+    const s = crearApp('https://tienda.test', medicion, medicion).listen(0);
+    await new Promise(listo => s.once('listening', listo));
+    const h = (await fetch(`http://localhost:${s.address().port}/`)).headers;
+    s.close();
+    assert.equal(/connect-src [^;]*https:\/\/\*\.posthog\.com/.test(h.get('content-security-policy')), medicion);
+    assert.equal(/script-src [^;]*googletagmanager\.com/.test(h.get('content-security-policy')), medicion);
+    assert.equal(h.get('x-frame-options'), medicion ? null : 'SAMEORIGIN');
+  }
+});
+
 test('dirección pública: SITE_URL manda sobre Railway', () => {
   assert.equal(direccionPublica({SITE_URL: 'https://a.co/', RAILWAY_PUBLIC_DOMAIN: 'b.up.railway.app'}), 'https://a.co');
   assert.equal(direccionPublica({RAILWAY_PUBLIC_DOMAIN: 'b.up.railway.app'}), 'https://b.up.railway.app');

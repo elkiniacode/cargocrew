@@ -45,6 +45,8 @@
 <link rel="modulepreload" href="js/secciones.js">
 <link rel="modulepreload" href="js/juego.js">
 <link rel="modulepreload" href="js/pista2d.js">
+<link rel="modulepreload" href="js/medicion.js">
+<link rel="modulepreload" href="js/analitica.js">
 <script src="js/modo-inicial.js"></script>
 </head>
 <body>
@@ -53,7 +55,7 @@
   <div class="enc-1"><div class="w">
     <button class="menu solo-movil" type="button" data-menu aria-label="Abrir el menú"><i></i></button>
     <a class="logo" href="#productos" aria-label="Cargo Crew, inicio"><img src="img/logo.webp" alt="Cargo Crew" width="101" height="56"></a>
-    <button class="dos lugar" type="button" id="h-lugar"><span>Entregar en</span><b id="h-ciudad">Elige tu ciudad</b></button>
+    <button class="dos lugar ph-no-capture" type="button" id="h-lugar"><span>Entregar en</span><b id="h-ciudad">Elige tu ciudad</b></button>
     <form class="busca" id="busca" role="search">
       <label class="oculto" for="b-tipo">Categoría</label><select id="b-tipo"><option value="">Todo</option><option value="camion">Camiones</option><option value="dron">Para volar</option><option value="grandes">Para los grandes</option></select>
       <label class="oculto" for="b-texto">Buscar productos</label><input id="b-texto" type="search" placeholder="Busca un camión, un dron…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="b-lista" aria-autocomplete="list">
@@ -130,7 +132,7 @@
 <dialog id="lugar" aria-labelledby="lt"><div class="dh"><h2 id="lt">¿Dónde entregamos?</h2><button class="x" type="button" data-cerrar aria-label="Cerrar">×</button></div>
 <form id="l-form"><p>Lo escribimos en tu pedido y te confirmamos el costo y la fecha por WhatsApp.</p><label for="l-ciudad">Ciudad o barrio<input id="l-ciudad" list="l-lista" autocomplete="address-level2"></label><datalist id="l-lista"><option>Bogotá</option><option>Medellín</option><option>Cali</option><option>Barranquilla</option><option>Cartagena</option><option>Bucaramanga</option><option>Pereira</option><option>Manizales</option><option>Cúcuta</option><option>Ibagué</option><option>Soacha</option><option>Chía</option></datalist><button class="b" type="submit">Guardar</button></form></dialog>
 <dialog id="cart" aria-labelledby="ct"><div class="dh"><h2 id="ct">Tu pedido</h2><button class="x" id="close" type="button" data-cerrar aria-label="Cerrar">×</button></div>
-<div id="lines"></div><div class="df"><label for="ciudad">Ciudad o barrio de entrega<input id="ciudad" autocomplete="address-level2"></label><b id="total" aria-live="polite"></b><a class="b wa" id="send">Enviar por WhatsApp</a></div></dialog>
+<div id="lines"></div><div class="df"><label for="ciudad">Ciudad o barrio de entrega<input id="ciudad" autocomplete="address-level2"></label><b id="total" aria-live="polite"></b><a class="b wa ph-no-capture" id="send">Enviar por WhatsApp</a></div></dialog>
 
 <script type="module" src="js/main.js"></script>
 </body>
