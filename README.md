@@ -57,6 +57,10 @@ No mide en `localhost`; para probar abre http://127.0.0.1:8090.
 `GOOGLE_ADS`, en `config.js`, lleva la cuenta y la etiqueta de la conversión Contact. Se cuenta al tocar "Enviar por WhatsApp", con el total del pedido, salvo que el cliente haya apagado la medición.
 No instales el contenedor de Tag Manager: recoge correos, teléfonos y direcciones de la página.
 
+## Anuncios de ChatGPT
+`CHATGPT_ADS`, en `config.js`, lleva el código del píxel. Cuenta visitas (`page_viewed`) y pedidos enviados a WhatsApp (`lead_created`), con el total.
+`server.js` bloquea a propósito la función que lee solos los datos del cliente. Por eso la consola muestra un bloqueo de `bzrcdn.openai.com/pixel-config`.
+
 ## Módulos (`public/js/`)
 - `main.js`: arranca y conecta todo
 - `pedido.js`: pedido, descuento y mensaje de WhatsApp
@@ -81,7 +85,7 @@ No instales el contenedor de Tag Manager: recoge correos, teléfonos y direccion
 - `modo-inicial.js`: modo oscuro antes de pintar
 - `medicion.js`: qué se mide en la tienda; `pagina.js`, lo mismo en `productos/`
 - `analitica.js`: conexión con PostHog y opción de privacidad
-- `etiqueta-google.js`: arranca la etiqueta de Google Ads desde el `<head>`; `google-ads.js`, sus conversiones
+- `etiquetas.js`: arranca Google Ads y el píxel de ChatGPT desde el `<head>`; `anuncios.js` les avisa de cada pedido
 - `util.js`: funciones compartidas
 
 ## Reglas del código

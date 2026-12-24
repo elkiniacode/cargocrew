@@ -1,12 +1,12 @@
-/* Medición con Google Ads y PostHog. Empieza al abrir la página, sin preguntar; se explica al pie, en "Privacidad y cookies",
+/* Medición con Google Ads, ChatGPT y PostHog. Empieza al abrir la página, sin preguntar; se explica al pie, en "Privacidad y cookies",
    donde el cliente puede apagarla. Tampoco mide si el navegador pide no ser rastreado.
-   Sin POSTHOG ni GOOGLE_ADS en config.js no carga ni muestra nada.
+   Sin POSTHOG, GOOGLE_ADS ni CHATGPT_ADS en config.js no carga ni muestra nada.
    Hacia afuera: iniciarAnalitica() y medir(evento, datos). */
-import {GOOGLE_ADS, POSTHOG} from './config.js';
-import {olvidarGoogle} from './google-ads.js';
+import {CHATGPT_ADS, GOOGLE_ADS, POSTHOG} from './config.js';
+import {olvidarAnuncios} from './anuncios.js';
 import {memoria} from './util.js';
 
-const HAY_ALGO = !!(POSTHOG.clave || GOOGLE_ADS.id);
+const HAY_ALGO = !!(POSTHOG.clave || GOOGLE_ADS.id || CHATGPT_ADS.id);
 const PERMISO = 'ccMedir'; /* 'no' si el cliente la apagó */
 let posthog = null,
   activa = false,
@@ -31,7 +31,7 @@ const rechazar = () => {
   posthog?.stopSessionRecording();
   posthog?.reset(true);
   posthog?.opt_out_capturing();
-  olvidarGoogle();
+  olvidarAnuncios();
 };
 
 const cargar = async () => {
@@ -62,6 +62,7 @@ const ponerPrivacidad = () => {
   const apagada = memoria.leer(PERMISO) === 'no';
   const que = [
     GOOGLE_ADS.id && 'Google Ads nos dice si un anuncio trajo tu visita o tu pedido.',
+    CHATGPT_ADS.id && 'ChatGPT, de OpenAI, hace lo mismo con sus anuncios.',
     POSTHOG.clave && 'PostHog cuenta las visitas y búsquedas y graba cómo se usa la página, con los campos de texto tapados.',
   ].filter(Boolean);
   const caja = document.createElement('details');

@@ -33,3 +33,6 @@ export const POSTHOG = {clave: '', region: 'us'};
 /* Google Ads: `id` es la cuenta y `contacto` la etiqueta de la conversión Contact, lo que va después de la barra en
    'send_to': 'AW-123/etiqueta'. Sin etiqueta no se cuentan pedidos. */
 export const GOOGLE_ADS = {id: 'AW-18577054603', contacto: '7C6yCPLKgbkdEIu3nZpF'};
+
+/* Anuncios de ChatGPT: el código del píxel (pixelId). Es público. Vacío = no se mide */
+export const CHATGPT_ADS = {id: 'NZmyehJiw3Ukxutxv5KhYv'};

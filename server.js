@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url';
 import compression from 'compression';
 import express from 'express';
 import helmet from 'helmet';
-import {GOOGLE_ADS, POSTHOG} from './public/js/config.js';
+import {CHATGPT_ADS, GOOGLE_ADS, POSTHOG} from './public/js/config.js';
 
 const PUBLICO = path.join(import.meta.dirname, 'public');
 const PUERTO = process.env.PORT || 8090;
@@ -15,11 +15,14 @@ export const direccionPublica = (env = process.env) =>
   (env.SITE_URL || (env.RAILWAY_PUBLIC_DOMAIN ? `https://${env.RAILWAY_PUBLIC_DOMAIN}` : `http://localhost:${PUERTO}`)).replace(/\/+$/, '');
 
 /* Solo si hay medición: PostHog recibe los eventos, trae el grabador y muestra la tienda dentro de sus mapas de calor */
-export const crearApp = (sitio = direccionPublica(), medicion = !!POSTHOG.clave, anuncios = !!GOOGLE_ADS.id) => {
+export const crearApp = (sitio = direccionPublica(), medicion = !!POSTHOG.clave, anuncios = !!GOOGLE_ADS.id, chatgpt = !!CHATGPT_ADS.id) => {
   const posthog = medicion ? ['https://*.posthog.com'] : [];
   const google = anuncios ? ['www.googletagmanager.com', 'www.googleadservices.com', 'googleads.g.doubleclick.net', 'ad.doubleclick.net', 'pagead2.googlesyndication.com', 'www.google.com', 'google.com', 'www.google.com.co'].map(d => `https://${d}`) : [];
   /* La lista de Google para Ads y para su modo de prueba: developers.google.com/tag-platform/security/guides/csp */
   const prueba = dominios => (anuncios ? dominios.map(d => `https://${d}`) : []);
+  /* bzrcdn va en script-src pero NO en connect-src, aunque OpenAI lo pida: de ahí baja el permiso para leer solo la ciudad y los
+     datos del cliente. Sin él, esa función queda apagada; la consola muestra un bloqueo, y es a propósito */
+  const openai = chatgpt ? ['https://bzr.openai.com'] : [];
   const app = express();
   const leer = archivo => readFileSync(path.join(PUBLICO, archivo), 'utf8').replaceAll('{{SITE_URL}}', sitio);
   /* Páginas que llevan la dirección pública por dentro; las escribe herramientas/generar.mjs */
@@ -40,13 +43,13 @@ export const crearApp = (sitio = direccionPublica(), medicion = !!POSTHOG.clave,
         defaultSrc: ["'self'"],
         /* La tienda pinta estilos en línea (colores de los botones, barra del juego) */
         styleSrc: ["'self'", "'unsafe-inline'", ...posthog, ...prueba(['www.googletagmanager.com', 'tagmanager.google.com', 'fonts.googleapis.com'])],
-        scriptSrc: ["'self'", ...posthog, ...google.slice(0, 3), ...prueba(['www.google.com', 'tagmanager.google.com'])],
-        connectSrc: ["'self'", ...posthog, ...google],
+        scriptSrc: ["'self'", ...posthog, ...google.slice(0, 3), ...prueba(['www.google.com', 'tagmanager.google.com']), ...(chatgpt ? ['https://bzrcdn.openai.com'] : [])],
+        connectSrc: ["'self'", ...posthog, ...google, ...openai],
         frameSrc: ["'self'", ...(anuncios ? ['https://td.doubleclick.net', 'https://www.googletagmanager.com'] : [])],
         workerSrc: ["'self'", ...(medicion ? ['blob:'] : [])],
         frameAncestors: ["'self'", ...posthog],
         fontSrc: ["'self'", ...posthog, ...(anuncios ? ['data:', 'https://fonts.gstatic.com'] : [])],
-        imgSrc: ["'self'", 'data:', ...posthog, ...google, ...prueba(['ssl.gstatic.com', 'www.gstatic.com'])],
+        imgSrc: ["'self'", 'data:', ...posthog, ...google, ...prueba(['ssl.gstatic.com', 'www.gstatic.com']), ...openai],
         upgradeInsecureRequests: null,
       },
     },
