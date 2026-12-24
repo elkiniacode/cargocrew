@@ -1,7 +1,7 @@
 import {after, before, test} from 'node:test';
 import assert from 'node:assert/strict';
 import {crearApp, direccionPublica} from '../server.js';
-import {CHATGPT_ADS, GOOGLE_ADS} from '../public/js/config.js';
+import {GOOGLE_ADS} from '../public/js/config.js';
 
 let servidor, base;
 before(async () => {
@@ -66,21 +66,9 @@ test('PostHog y Google solo se permiten si hay medición', async () => {
 test('Google puede encontrar y revisar la etiqueta', async () => {
   for (const [ruta, base2] of [['/', ''], ['/productos/camion.html', '../']]) {
     const r = await pedir(ruta), html = await r.text(), {id} = GOOGLE_ADS;
-    if (id) assert.ok(html.indexOf(`<script src="${base2}js/etiquetas.js" data-google="${id}" data-chatgpt="${CHATGPT_ADS.id}">`) > 0 && html.includes(`gtag/js?id=${id}"`), `Corre "npm run generar": ${ruta}`);
+    if (id) assert.ok(html.indexOf(`<script src="${base2}js/etiqueta-google.js" data-id="${id}">`) > 0 && html.includes(`gtag/js?id=${id}"`), `Corre "npm run generar": ${ruta}`);
     assert.equal(r.headers.get('cross-origin-opener-policy'), 'unsafe-none');
     assert.equal(r.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
-  }
-});
-
-test('ChatGPT mide, pero no puede leer los datos del cliente', async () => {
-  for (const chatgpt of [true, false]) {
-    const s = crearApp('https://tienda.test', false, false, chatgpt).listen(0);
-    await new Promise(listo => s.once('listening', listo));
-    const csp = (await fetch(`http://localhost:${s.address().port}/`)).headers.get('content-security-policy');
-    s.close();
-    assert.equal(/script-src [^;]*bzrcdn\.openai\.com/.test(csp), chatgpt);
-    assert.equal(/connect-src [^;]*\/\/bzr\.openai\.com/.test(csp), chatgpt);
-    assert.doesNotMatch(csp, /connect-src [^;]*bzrcdn/, 'Con este permiso el píxel podría leer la ciudad del pedido');
   }
 });
 

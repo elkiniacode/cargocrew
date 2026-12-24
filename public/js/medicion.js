@@ -6,7 +6,7 @@
 import {articulo} from './catalogo.js';
 import {pedido} from './pedido.js';
 import {iniciarAnalitica, medir} from './analitica.js';
-import {contarPedido} from './anuncios.js';
+import {contarPedido} from './google-ads.js';
 import {$} from './util.js';
 
 const enPantalla = () => articulo(location.hash.replace(/^#producto-/, ''));
