@@ -1,6 +1,7 @@
 import {after, before, test} from 'node:test';
 import assert from 'node:assert/strict';
 import {crearApp, direccionPublica} from '../server.js';
+import {GOOGLE_ADS} from '../public/js/config.js';
 
 let servidor, base;
 before(async () => {
@@ -59,6 +60,15 @@ test('PostHog y Google solo se permiten si hay medición', async () => {
     assert.equal(/connect-src [^;]*https:\/\/\*\.posthog\.com/.test(h.get('content-security-policy')), medicion);
     assert.equal(/script-src [^;]*googletagmanager\.com/.test(h.get('content-security-policy')), medicion);
     assert.equal(h.get('x-frame-options'), medicion ? null : 'SAMEORIGIN');
+  }
+});
+
+test('Google puede encontrar y revisar la etiqueta', async () => {
+  for (const [ruta, base2] of [['/', ''], ['/productos/camion.html', '../']]) {
+    const r = await pedir(ruta), html = await r.text(), {id} = GOOGLE_ADS;
+    if (id) assert.ok(html.indexOf(`<script src="${base2}js/etiqueta-google.js" data-id="${id}">`) > 0 && html.includes(`gtag/js?id=${id}"`), `Corre "npm run generar": ${ruta}`);
+    assert.equal(r.headers.get('cross-origin-opener-policy'), 'unsafe-none');
+    assert.equal(r.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
   }
 });
 

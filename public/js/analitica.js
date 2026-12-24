@@ -3,7 +3,7 @@
    Sin POSTHOG ni GOOGLE_ADS en config.js no carga ni muestra nada.
    Hacia afuera: iniciarAnalitica() y medir(evento, datos). */
 import {GOOGLE_ADS, POSTHOG} from './config.js';
-import {cargarGoogle, olvidarGoogle} from './google-ads.js';
+import {olvidarGoogle} from './google-ads.js';
 import {memoria} from './util.js';
 
 const HAY_ALGO = !!(POSTHOG.clave || GOOGLE_ADS.id);
@@ -80,7 +80,6 @@ export const iniciarAnalitica = () => {
   if (HAY_ALGO) ponerPrivacidad();
   if (!permitida()) return;
   activa = true;
-  cargarGoogle();
   /* PostHog, después de lo importante, para no demorar la tienda. Si un bloqueador lo detiene, la tienda sigue igual */
   const empezar = () => setTimeout(() => cargar().catch(e => console.info('Sin PostHog:', e.message)), 300);
   document.readyState === 'complete' ? empezar() : addEventListener('load', empezar, {once: true});

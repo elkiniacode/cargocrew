@@ -18,6 +18,8 @@ export const direccionPublica = (env = process.env) =>
 export const crearApp = (sitio = direccionPublica(), medicion = !!POSTHOG.clave, anuncios = !!GOOGLE_ADS.id) => {
   const posthog = medicion ? ['https://*.posthog.com'] : [];
   const google = anuncios ? ['www.googletagmanager.com', 'www.googleadservices.com', 'googleads.g.doubleclick.net', 'ad.doubleclick.net', 'pagead2.googlesyndication.com', 'www.google.com', 'google.com', 'www.google.com.co'].map(d => `https://${d}`) : [];
+  /* La lista de Google para Ads y para su modo de prueba: developers.google.com/tag-platform/security/guides/csp */
+  const prueba = dominios => (anuncios ? dominios.map(d => `https://${d}`) : []);
   const app = express();
   const leer = archivo => readFileSync(path.join(PUBLICO, archivo), 'utf8').replaceAll('{{SITE_URL}}', sitio);
   /* Páginas que llevan la dirección pública por dentro; las escribe herramientas/generar.mjs */
@@ -29,19 +31,22 @@ export const crearApp = (sitio = direccionPublica(), medicion = !!POSTHOG.clave,
 
   app.disable('x-powered-by');
   app.use(helmet({
+    /* Tag Assistant abre la tienda y le habla: con las políticas estrictas de helmet, Google no puede revisar la etiqueta */
+    crossOriginOpenerPolicy: {policy: 'unsafe-none'},
+    referrerPolicy: {policy: 'strict-origin-when-cross-origin'},
     xFrameOptions: medicion ? false : undefined, /* lo reemplaza frameAncestors */
     contentSecurityPolicy: {
       directives: {
         defaultSrc: ["'self'"],
         /* La tienda pinta estilos en línea (colores de los botones, barra del juego) */
-        styleSrc: ["'self'", "'unsafe-inline'", ...posthog],
-        scriptSrc: ["'self'", ...posthog, ...google.slice(0, 3)],
+        styleSrc: ["'self'", "'unsafe-inline'", ...posthog, ...prueba(['www.googletagmanager.com', 'tagmanager.google.com', 'fonts.googleapis.com'])],
+        scriptSrc: ["'self'", ...posthog, ...google.slice(0, 3), ...prueba(['www.google.com', 'tagmanager.google.com'])],
         connectSrc: ["'self'", ...posthog, ...google],
         frameSrc: ["'self'", ...(anuncios ? ['https://td.doubleclick.net', 'https://www.googletagmanager.com'] : [])],
         workerSrc: ["'self'", ...(medicion ? ['blob:'] : [])],
         frameAncestors: ["'self'", ...posthog],
-        fontSrc: ["'self'", ...posthog],
-        imgSrc: ["'self'", 'data:', ...posthog, ...google],
+        fontSrc: ["'self'", ...posthog, ...(anuncios ? ['data:', 'https://fonts.gstatic.com'] : [])],
+        imgSrc: ["'self'", 'data:', ...posthog, ...google, ...prueba(['ssl.gstatic.com', 'www.gstatic.com'])],
         upgradeInsecureRequests: null,
       },
     },

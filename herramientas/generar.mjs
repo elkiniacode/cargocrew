@@ -4,7 +4,7 @@
    {{SITE_URL}} lo reemplaza server.js por la dirección pública. */
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {articulos, preguntasDe} from '../public/js/catalogo.js';
-import {DOMINIO, WHATSAPP} from '../public/js/config.js';
+import {DOMINIO, GOOGLE_ADS, WHATSAPP} from '../public/js/config.js';
 
 const raiz = new URL('../public/', import.meta.url);
 const escribir = (ruta, texto) => writeFileSync(new URL(ruta, raiz), texto);
@@ -13,6 +13,10 @@ const atributo = t => t.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
 const url = ruta => `${DOMINIO || '{{SITE_URL}}'}/${ruta}`;
 const datos = o => `<script type="application/ld+json">${JSON.stringify({'@context': 'https://schema.org', ...o}).replaceAll('<', '\\u003c')}</script>`;
 const chat = texto => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
+
+/* En el HTML y no desde un módulo, para que Google la encuentre al revisar la página */
+const google = base =>
+  GOOGLE_ADS.id ? `<script src="${base}js/etiqueta-google.js" data-id="${GOOGLE_ADS.id}"></script>\n<script async src="https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS.id}"></script>` : '';
 
 /* Una página por producto; los cuatro camiones comparten la suya */
 const paginas = articulos()
@@ -38,6 +42,7 @@ const pagina = p => {
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
+${google('../')}
 <title>${p.titulo} | Cargo Crew</title>
 <meta name="description" content="${atributo(resumen)}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -102,6 +107,7 @@ const poner = (marca, texto) => {
 };
 poner('ideas', ideas);
 poner('cabeza', cabeza);
+poner('google', google(''));
 escribir('index.html', index);
 
 /* Buscadores e IA pueden leer toda la tienda */

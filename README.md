@@ -81,7 +81,7 @@ No instales el contenedor de Tag Manager: recoge correos, teléfonos y direccion
 - `modo-inicial.js`: modo oscuro antes de pintar
 - `medicion.js`: qué se mide en la tienda; `pagina.js`, lo mismo en `productos/`
 - `analitica.js`: conexión con PostHog y opción de privacidad
-- `google-ads.js`: conversiones de Google Ads
+- `etiqueta-google.js`: arranca la etiqueta de Google Ads desde el `<head>`; `google-ads.js`, sus conversiones
 - `util.js`: funciones compartidas
 
 ## Reglas del código
