@@ -17,7 +17,7 @@ test('config: WhatsApp, precios, ofertas y descuentos válidos', () => {
     assert.ok(entero(o.precio) && o.precio < PRECIOS[k], `La oferta de "${k}" debe ser menor que su precio normal`);
     assert.ok(!o.hasta || !Number.isNaN(Date.parse(o.hasta)), `La fecha de la oferta de "${k}" debe ser como 2026-12-31`);
   }
-  assert.match(POSTHOG.clave, /^(phc_\w+)?$/, 'La clave de PostHog empieza por phc_ (la phx_ es secreta)');
+  assert.equal(POSTHOG.clave, '{{POSTHOG_KEY}}', 'La clave de PostHog va en Railway, no en el código');
   assert.match(GOOGLE_ADS.id, /^(AW-\d+)?$/);
   assert.doesNotMatch(GOOGLE_ADS.contacto, /[/\s]/, 'Solo lo que va después de la barra');
   assert.match(POSTHOG.region, /^(us|eu)$/);

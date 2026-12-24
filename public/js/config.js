@@ -26,9 +26,9 @@ export const OFERTAS = {};
 export const DESCUENTOS = [5, 10, 15];
 export const VIGENCIA_DIAS = 7;
 
-/* Medición con PostHog: visitas, embudo y grabaciones. La clave empieza por phc_ y es pública; nunca pongas aquí una phx_.
-   Está en PostHog, en Settings > Project. Vacía = no se mide nada. region: 'us' o 'eu', según la dirección de tu cuenta. */
-export const POSTHOG = {clave: '', region: 'us'};
+/* Medición con PostHog: visitas, embudo y grabaciones. La clave se pone en Railway, en la variable POSTHOG_KEY, y el
+   servidor la escribe aquí al entregar este archivo. region: 'us' o 'eu', según la dirección de tu cuenta. */
+export const POSTHOG = {clave: '{{POSTHOG_KEY}}', region: 'us'};
 
 /* Google Ads: `id` es la cuenta y `contacto` la etiqueta de la conversión Contact, lo que va después de la barra en
    'send_to': 'AW-123/etiqueta'. Sin etiqueta no se cuentan pedidos. */

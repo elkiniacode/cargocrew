@@ -44,7 +44,7 @@ Con dominio propio, agrega la variable `SITE_URL` (ej. `https://midominio.com`).
 Para probar un enlace a un producto: `https://tu-direccion/#producto-dron`.
 
 ## Medición con PostHog
-Escribe tu clave pública (`phc_...`) en `POSTHOG`, en `public/js/config.js`. Vacía, PostHog no mide nada.
+En Railway, crea la variable `POSTHOG_KEY` con tu clave pública (`phc_...`). Sin ella, PostHog no mide nada.
 No mide en `localhost`; para probar abre http://127.0.0.1:8090.
 
 - Embudo: `$pageview` → `producto_visto` → `producto_agregado` → `pedido_abierto` → `pedido_enviado`

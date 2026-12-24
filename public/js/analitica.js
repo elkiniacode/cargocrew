@@ -1,6 +1,6 @@
 /* Medición con Google Ads y PostHog. Empieza al abrir la página, sin preguntar; se explica al pie, en "Privacidad y cookies",
    donde el cliente puede apagarla. Tampoco mide si el navegador pide no ser rastreado.
-   Sin POSTHOG ni GOOGLE_ADS en config.js no carga ni muestra nada.
+   Sin clave de PostHog ni GOOGLE_ADS no carga ni muestra nada.
    Hacia afuera: iniciarAnalitica() y medir(evento, datos). */
 import {GOOGLE_ADS, POSTHOG} from './config.js';
 import {olvidarGoogle} from './google-ads.js';

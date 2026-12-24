@@ -1,6 +1,6 @@
 import {after, before, test} from 'node:test';
 import assert from 'node:assert/strict';
-import {crearApp, direccionPublica} from '../server.js';
+import {clavePosthog, crearApp, direccionPublica} from '../server.js';
 import {GOOGLE_ADS} from '../public/js/config.js';
 
 let servidor, base;
@@ -53,12 +53,14 @@ test('caché y seguridad', async () => {
 
 test('PostHog y Google solo se permiten si hay medición', async () => {
   for (const medicion of [true, false]) {
-    const s = crearApp('https://tienda.test', medicion, medicion).listen(0);
+    const s = crearApp('https://tienda.test', medicion ? 'phc_prueba' : '', medicion).listen(0);
     await new Promise(listo => s.once('listening', listo));
     const h = (await fetch(`http://localhost:${s.address().port}/`)).headers;
+    const config = await (await fetch(`http://localhost:${s.address().port}/js/config.js`)).text();
     s.close();
     assert.equal(/connect-src [^;]*https:\/\/\*\.posthog\.com/.test(h.get('content-security-policy')), medicion);
     assert.equal(/script-src [^;]*googletagmanager\.com/.test(h.get('content-security-policy')), medicion);
+    assert.ok(config.includes(`clave: '${medicion ? 'phc_prueba' : ''}'`));
     assert.equal(h.get('x-frame-options'), medicion ? null : 'SAMEORIGIN');
   }
 });
@@ -70,6 +72,12 @@ test('Google puede encontrar y revisar la etiqueta', async () => {
     assert.equal(r.headers.get('cross-origin-opener-policy'), 'unsafe-none');
     assert.equal(r.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
   }
+});
+
+test('clave de PostHog: solo pasa la pública', () => {
+  assert.equal(clavePosthog({POSTHOG_KEY: ' "phc_abc123" '}), 'phc_abc123');
+  assert.equal(clavePosthog({POSTHOG_KEY: 'phx_secreta'}), '');
+  assert.equal(clavePosthog({}), '');
 });
 
 test('dirección pública: SITE_URL manda sobre Railway', () => {
