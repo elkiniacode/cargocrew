@@ -44,17 +44,17 @@ Con dominio propio, agrega la variable `SITE_URL` (ej. `https://midominio.com`).
 Para probar un enlace a un producto: `https://tu-direccion/#producto-dron`.
 
 ## Medición con PostHog
-Escribe tu clave pública (`phc_...`) en `POSTHOG`, en `public/js/config.js`. Vacía, no se mide nada ni aparece el aviso de permiso.
+Escribe tu clave pública (`phc_...`) en `POSTHOG`, en `public/js/config.js`. Vacía, PostHog no mide nada.
 No mide en `localhost`; para probar abre http://127.0.0.1:8090.
 
 - Embudo: `$pageview` → `producto_visto` → `producto_agregado` → `pedido_abierto` → `pedido_enviado`
 - Interacción: `juego_iniciado`, `descuento_ganado`, `busqueda`, `whatsapp_abierto`, `video_visto`, `camion_3d`
-- Sin permiso, la visita es anónima y se olvida al cerrar la pestaña. Con permiso, también se graba. Nunca se manda la ciudad.
+- Mide sin preguntar. El cliente puede apagarlo al pie, en "Privacidad y cookies". Nunca se manda la ciudad.
 - `pedido_enviado` es el toque en "Enviar por WhatsApp", no una venta confirmada.
 - En los anuncios, usa enlaces con `?utm_source=chatgpt&utm_medium=anuncio&utm_campaign=camion` para saber cuál trae pedidos.
 
 ## Conversiones de Google Ads
-`GOOGLE_ADS`, en `config.js`, lleva la cuenta y la etiqueta de la conversión Contact. Se cuenta al tocar "Enviar por WhatsApp", con el total del pedido, y solo si el cliente aceptó el aviso.
+`GOOGLE_ADS`, en `config.js`, lleva la cuenta y la etiqueta de la conversión Contact. Se cuenta al tocar "Enviar por WhatsApp", con el total del pedido, salvo que el cliente haya apagado la medición.
 No instales el contenedor de Tag Manager: recoge correos, teléfonos y direcciones de la página.
 
 ## Módulos (`public/js/`)
@@ -80,7 +80,7 @@ No instales el contenedor de Tag Manager: recoge correos, teléfonos y direccion
 - `ambiente.js`: modo oscuro y aviso de temporada
 - `modo-inicial.js`: modo oscuro antes de pintar
 - `medicion.js`: qué se mide en la tienda; `pagina.js`, lo mismo en `productos/`
-- `analitica.js`: conexión con PostHog y permiso del cliente
+- `analitica.js`: conexión con PostHog y opción de privacidad
 - `google-ads.js`: conversiones de Google Ads
 - `util.js`: funciones compartidas
 

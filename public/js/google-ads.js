@@ -1,4 +1,4 @@
-/* Google Ads: le avisa a Google cuando un anuncio trajo un pedido. Solo se carga si el cliente aceptó (analitica.js).
+/* Google Ads: le avisa a Google cuando un anuncio trajo un pedido. No se carga si el cliente apagó la medición (analitica.js).
    Sin Tag Manager a propósito: ese contenedor recoge solo correos, teléfonos y direcciones de la página. */
 import {GOOGLE_ADS} from './config.js';
 

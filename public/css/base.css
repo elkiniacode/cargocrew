@@ -186,45 +186,23 @@ button,
   display: none;
 }
 
-/* Permiso de medición (analitica.js) */
-.permiso {
-  position: fixed;
-  z-index: 5;
-  left: 20px;
-  bottom: 20px;
-  width: min(420px, calc(100vw - 40px));
-  padding: 20px;
-  border-radius: var(--rc);
-  border: 1px solid var(--line);
-  background: var(--card);
-  color: var(--ink);
-  box-shadow: 0 8px 24px #101e3833;
+/* Privacidad y cookies, al pie (analitica.js) */
+.privacidad {
+  flex-basis: 100%;
   font-size: var(--t-nota);
   line-height: 1.5;
 }
-.permiso p {
-  margin: 0 0 12px;
+.privacidad summary {
+  cursor: pointer;
 }
-.permiso div {
-  display: flex;
-  gap: 8px;
+.privacidad p {
+  max-width: 640px;
+  margin: 8px 0;
 }
-.permiso .b {
-  flex: 1;
-  min-height: 44px;
-  padding: 0 12px;
-}
-.privacidad {
+.privacidad button {
   background: none;
+  min-height: 44px;
   padding: 0;
   font-size: var(--t-nota);
   text-decoration: underline;
-}
-@media (max-width: 760px) {
-  .permiso {
-    left: 10px;
-    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
-    width: calc(100vw - 20px);
-    padding: 14px;
-  }
 }
